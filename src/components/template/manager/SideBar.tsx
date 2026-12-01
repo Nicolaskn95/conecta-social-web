@@ -2,16 +2,17 @@
 'use client';
 import {
    GaugeIcon,
+   ListBulletsIcon,
    UsersIcon,
    UserIcon,
    UserSquareIcon,
    HandHeartIcon,
    CalendarIcon,
-   SignOutIcon,
    IdentificationBadgeIcon,
 } from '@phosphor-icons/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useAuditAccess } from '@/data/hooks/useAuditAccess';
 import useAuth from '@/data/hooks/useAuth';
 import { canManageVolunteers } from '@/core/auth/permissions';
 
@@ -26,6 +27,7 @@ export default function Sidebar({
 }: SidebarProps) {
    const pathname = usePathname();
    const { user } = useAuth();
+   const { allowed: canViewAudit } = useAuditAccess();
    const sidebarTopics = [
       {
          description: 'Dashboard',
@@ -63,6 +65,15 @@ export default function Sidebar({
                  description: 'Voluntários',
                  link: '/dashboard/volunteers',
                  icon: <IdentificationBadgeIcon size={24} />,
+              },
+           ]
+         : []),
+      ...(canViewAudit
+         ? [
+              {
+                 description: 'Logs de atividades',
+                 link: '/dashboard/audit-logs',
+                 icon: <ListBulletsIcon size={24} />,
               },
            ]
          : []),

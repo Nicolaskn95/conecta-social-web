@@ -39,11 +39,17 @@ Preencher Formulario De Familia
     Input Text      ${INPUT_FAMILIA_NUMERO}  ${numero}
 
 Submeter Cadastro De Familia
+    [Arguments]    ${nome_familia}
     Scroll Element Into View         ${BTN_FAMILIA_SALVAR}
     Wait Until Element Is Enabled    ${BTN_FAMILIA_SALVAR}    timeout=${TIMEOUT}
     Click Button                     ${BTN_FAMILIA_SALVAR}
-    Wait Until Location Contains     /dashboard/families      timeout=${TIMEOUT}
-    Wait Until Element Is Visible    ${TABELA_FAMILIAS}       timeout=${TIMEOUT}
+    Wait Until Keyword Succeeds      ${TIMEOUT}    250ms    Validar Familia No Detalhe    ${nome_familia}
+
+Validar Familia No Detalhe
+    [Arguments]    ${nome_familia}
+    ${url}=    Get Location
+    Should Match Regexp          ${url}    /dashboard/families/[0-9a-fA-F-]{36}/?$
+    Textfield Value Should Be    ${INPUT_FAMILIA_NOME}    ${nome_familia}
 
 Pesquisar Familia Na Tabela
     [Arguments]    ${termo}
