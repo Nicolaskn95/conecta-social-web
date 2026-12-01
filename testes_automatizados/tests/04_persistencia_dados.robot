@@ -69,7 +69,7 @@ CT20 - Cadastrar Nova Familia E Validar Persistencia Na Listagem
     ...    cep=18114468
     ...    numero=250
 
-    Submeter Cadastro De Familia
+    Submeter Cadastro De Familia    ${FAMILIA_NOME_TESTE}
 
     # Validação de persistência e pesquisa na tabela
     Acessar Listagem De Familias
