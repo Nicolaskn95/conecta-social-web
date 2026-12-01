@@ -24,6 +24,7 @@ export default function Footer() {
       { value: 'Fale Conosco', link: '/contactUs/#contacts' },
       { value: 'Localização', link: '/contactUs/#location' },
       { value: 'Doação via pix', link: '/contactUs/#donation-pix' },
+      { value: 'Termos de uso e privacidade', link: '/termos-e-privacidade' },
    ];
 
    const currentYear = new Date().getFullYear();
